@@ -1,4 +1,5 @@
 ﻿using RepterApp;
+using System.Text;
 
 List<Jarat> jaratok = new List<Jarat>();
 string[] sorok = File.ReadAllLines("jaratok.txt");
@@ -73,3 +74,32 @@ if (kesettWizzAir != null)
     Console.WriteLine($"Első késett WizzAir járat: {kesettWizzAir.JaratSzam} ({kesettWizzAir.Celallomas})");
 }
 Console.WriteLine();
+
+Console.WriteLine("5. Logikai vizsgálatok:");
+bool van200Fos = jaratok.Any(j => j.UtasokSzama >= 200);
+Console.WriteLine($"Van legalább 200 fős járat: {(van200Fos ? "Igen" : "Nem")}");
+
+bool mind500Felett = jaratok.All(j => j.TavolsagKm > 500);
+Console.WriteLine($"Minden járat 500 km feletti: {(mind500Felett ? "Igen" : "Nem")}");
+
+List<string> celallomasok = jaratok.Select(j => j.Celallomas).ToList();
+bool szerepelBecs = celallomasok.Contains("Bécs");
+Console.WriteLine($"Szerepel Bécs a célállomások között: {(szerepelBecs ? "Szerepel" : "Nem szerepel")}");
+Console.WriteLine();
+
+Console.WriteLine("6. Légitársaságonkénti összesítés:");
+var csoportok = jaratok.GroupBy(j => j.Legitarsasag);
+
+foreach (var csoport in csoportok)
+{
+    Console.WriteLine($"- {csoport.Key}: {csoport.Count()} db járat | Összes utas: {csoport.Sum(j => j.UtasokSzama)} fő");
+}
+Console.WriteLine();
+
+var pontosJaratokSorok = jaratok
+    .Where(j => j.Pontos)
+    .OrderBy(j => j.Celallomas)
+    .Select(j => $"{j.JaratSzam};{j.Legitarsasag};{j.Celallomas};{j.TavolsagKm};{j.JegyArEur}");
+
+File.WriteAllLines("pontos_jaratok.txt", pontosJaratokSorok, Encoding.UTF8);
+Console.WriteLine("A pontos_jaratok.txt fájl sikeresen elkészült.");
