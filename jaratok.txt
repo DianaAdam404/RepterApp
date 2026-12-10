@@ -1,0 +1,13 @@
+JaratSzam|Legitarsasag|Celallomas|TavolsagKm|UtasokSzama|JegyArEur|Pontos
+LH-201|Lufthansa|Frankfurt|830|145|210|true
+W6-302|WizzAir|London|1450|180|95|true
+FR-403|Ryanair|Milánó|790|165|80|false
+BA-504|BritishAirways|London|1450|210|240|true
+W6-605|WizzAir|Róma|810|175|85|true
+LH-706|Lufthansa|München|560|120|195|true
+AF-807|AirFrance|Párizs|1240|190|225|false
+FR-908|Ryanair|Barcelona|1500|185|110|true
+KL-109|KLM|Amszterdam|1140|160|215|true
+W6-210|WizzAir|Madrid|1970|178|130|false
+LH-311|Lufthansa|Berlin|690|135|185|true
+BA-412|BritishAirways|Manchester|1680|150|230|true
