@@ -53,3 +53,23 @@ Console.WriteLine($"Átlagos jegyár: {atlagAr:F1} EUR");
 Console.WriteLine($"Leghosszabb távolság: {maxTav} km");
 Console.WriteLine($"Legrövidebb távolság: {minTav} km");
 Console.WriteLine(" ");
+
+Console.WriteLine("4. Elemkeresés és szélsőértékek:");
+var legdragabb = jaratok.OrderByDescending(j => j.JegyArEur).First();
+Console.WriteLine($"Legdrágább járat: {legdragabb.JaratSzam} - {legdragabb.Celallomas} ({legdragabb.JegyArEur} EUR)");
+
+var legkevesebbUtas = jaratok.OrderBy(j => j.UtasokSzama).First();
+Console.WriteLine($"Legkevesebb utas: {legkevesebbUtas.JaratSzam} - {legkevesebbUtas.Legitarsasag} ({legkevesebbUtas.UtasokSzama} fő)");
+
+var af807 = jaratok.FirstOrDefault(j => j.JaratSzam == "AF-807");
+if (af807 != null)
+{
+    Console.WriteLine($"AF-807 járatszámú járat: {af807.Legitarsasag} - {af807.Celallomas} ({af807.UtasokSzama} fő)");
+}
+
+var kesettWizzAir = jaratok.FirstOrDefault(j => j.Legitarsasag == "WizzAir" && !j.Pontos);
+if (kesettWizzAir != null)
+{
+    Console.WriteLine($"Első késett WizzAir járat: {kesettWizzAir.JaratSzam} ({kesettWizzAir.Celallomas})");
+}
+Console.WriteLine();
